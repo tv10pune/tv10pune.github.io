@@ -1,0 +1,83 @@
+/* TV10 — Latest Videos grid.
+   Append to css/style.css ONLY if your stylesheet has no .video-card rules yet.
+   Colours use your existing accent red; adjust the two variables if style.css
+   already defines its own. */
+
+.video-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:1.75rem;
+}
+
+.video-card{
+  display:block;
+  text-decoration:none;
+  color:inherit;
+}
+
+.video-thumb{
+  position:relative;
+  aspect-ratio:16/9;
+  overflow:hidden;
+  background:#111;
+  border-radius:4px;
+}
+
+.video-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .35s ease;
+}
+
+.video-card:hover .video-thumb img{ transform:scale(1.04); }
+
+.video-play{
+  position:absolute;
+  inset:0;
+  margin:auto;
+  width:54px;
+  height:54px;
+  border-radius:50%;
+  background:rgba(200,16,30,.92);
+  display:block;
+  transition:background .2s ease;
+}
+
+.video-play::after{
+  content:"";
+  position:absolute;
+  top:50%;
+  left:54%;
+  transform:translate(-50%,-50%);
+  border-style:solid;
+  border-width:9px 0 9px 15px;
+  border-color:transparent transparent transparent #fff;
+}
+
+.video-card:hover .video-play{ background:rgba(200,16,30,1); }
+
+.video-title{
+  margin:.9rem 0 .35rem;
+  font-size:1rem;
+  line-height:1.4;
+  font-weight:600;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+
+.video-date{
+  margin:0;
+  font-size:.8125rem;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  opacity:.6;
+}
+
+.video-fallback{
+  margin-top:1rem;
+  opacity:.75;
+}
