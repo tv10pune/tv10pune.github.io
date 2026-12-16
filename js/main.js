@@ -80,5 +80,34 @@
         hideSection();
       }
     });
+  /* ---- prefilled WhatsApp complaint template ---- */
+  var WA_NUMBER = '918483804599';
+  var WA_TEMPLATE = [
+    '📍 TV10 तक्रार / Civic Complaint',
+    '',
+    '१. नाव:',
+    '२. प्रभाग क्रमांक व परिसर:',
+    '३. महानगरपालिका: PMC / PCMC',
+    '४. तक्रारीचा विषय:',
+    '   (रस्ता / ड्रेनेज / पाणी / स्वच्छता / अतिक्रमण / इतर)',
+    '',
+    '५. समस्या किती दिवसांपासून आहे:',
+    '६. महापालिकेकडे तक्रार नोंदवली आहे का?',
+    '   होय / नाही — असल्यास तक्रार क्रमांक:',
+    '',
+    '७. कॅमेऱ्यासमोर बोलण्याची तयारी आहे का?',
+    '   होय / नाही',
+    '',
+    '८. संपर्क क्रमांक:',
+    '',
+    '📷 कृपया फोटो किंवा व्हिडिओ सोबत पाठवा.'
+  ].join('\n');
 
+  var waHref = 'https://wa.me/' + WA_NUMBER +
+               '?text=' + encodeURIComponent(WA_TEMPLATE);
+
+  Array.prototype.forEach.call(
+    document.querySelectorAll('a[href^="https://wa.me/"]'),
+    function (a) { a.href = waHref; }
+  );
 })();
