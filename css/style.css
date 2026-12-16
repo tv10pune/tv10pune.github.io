@@ -353,3 +353,176 @@ a:focus-visible, button:focus-visible{
   outline:3px solid var(--red-bright);
   outline-offset:2px;
 }
+/* ============================================================
+   TV10 — Latest Videos cards
+   Paste at the END of css/style.css. These override the earlier
+   .video-* rules, so leave the existing ones in place.
+   ============================================================ */
+
+.video-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+  gap:28px;
+}
+
+/* ---- card shell ---- */
+.video-card{
+  display:flex;
+  flex-direction:column;
+  background:var(--navy);
+  border:1px solid var(--line-soft);
+  border-radius:4px;
+  overflow:hidden;
+  text-decoration:none;
+  position:relative;
+  transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+/* red rail down the left edge, grows on hover */
+.video-card::before{
+  content:"";
+  position:absolute;
+  left:0; top:0; bottom:0;
+  width:3px;
+  background:var(--red-bright);
+  transform:scaleY(0);
+  transform-origin:top;
+  transition:transform .3s ease;
+  z-index:2;
+}
+
+.video-card:hover{
+  transform:translateY(-4px);
+  border-color:var(--navy-glow);
+  box-shadow:0 14px 34px rgba(5,7,12,.45);
+}
+
+.video-card:hover::before{ transform:scaleY(1); }
+
+.video-card:focus-visible{
+  outline:2px solid var(--red-bright);
+  outline-offset:3px;
+}
+
+/* ---- thumbnail ---- */
+.video-thumb{
+  position:relative;
+  aspect-ratio:16/9;
+  background:var(--navy-panel);
+  overflow:hidden;
+}
+
+.video-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .45s ease;
+}
+
+.video-card:hover .video-thumb img{ transform:scale(1.05); }
+
+/* scrim so the play button survives busy thumbnails */
+.video-thumb::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top,
+            rgba(5,7,12,.55) 0%,
+            rgba(5,7,12,.10) 45%,
+            rgba(5,7,12,0) 100%);
+  pointer-events:none;
+}
+
+/* ---- play button ---- */
+.video-play{
+  position:absolute;
+  left:50%; top:50%;
+  transform:translate(-50%,-50%) scale(.88);
+  width:52px; height:52px;
+  border-radius:50%;
+  background:var(--red-bright);
+  box-shadow:0 4px 18px rgba(5,7,12,.5);
+  opacity:.92;
+  z-index:1;
+  transition:transform .25s ease, opacity .25s ease, background .25s ease;
+}
+
+.video-play::after{
+  content:"";
+  position:absolute;
+  top:50%; left:54%;
+  transform:translate(-50%,-50%);
+  border-style:solid;
+  border-width:9px 0 9px 15px;
+  border-color:transparent transparent transparent #fff;
+}
+
+.video-card:hover .video-play{
+  transform:translate(-50%,-50%) scale(1);
+  opacity:1;
+  background:var(--red-bright);
+}
+
+/* ---- text block ---- */
+.video-title{
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  margin:0;
+  padding:16px 18px 10px;
+  font-family:var(--font-body);
+  font-weight:600;
+  font-size:14.5px;
+  line-height:1.5;
+  color:var(--ink);
+  min-height:calc(1.5em * 3 + 26px);   /* keeps every card the same height */
+  transition:color .2s ease;
+}
+
+.video-card:hover .video-title{ color:#fff; }
+
+.video-date{
+  margin:0;
+  padding:0 18px 16px;
+  margin-top:auto;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:12.5px;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  color:var(--ink-dim);
+}
+
+/* small red square, echoes the ticker's live dot */
+.video-date::before{
+  content:"";
+  width:6px; height:6px;
+  background:var(--red-bright);
+  flex:0 0 auto;
+}
+
+/* ---- fallback line ---- */
+.video-fallback{
+  margin-top:20px;
+  font-family:var(--font-display);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  font-size:13px;
+  color:var(--ink-dim);
+}
+
+.video-fallback a{ color:var(--red-bright); }
+
+/* ---- small screens ---- */
+@media (max-width:600px){
+  .video-grid{ gap:20px; }
+  .video-title{
+    -webkit-line-clamp:2;
+    min-height:calc(1.5em * 2 + 26px);
+  }
+}
